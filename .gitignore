@@ -1,0 +1,14 @@
+# Old design backups stay on the owner's laptop only
+backups/
+# Working copies (index.html is the file that gets published)
+prototype.html
+proto_test.html
+# Notes and working rules: not shared for now
+docs/
+CLAUDE.md
+# Design exports made for other tools
+exports/
+# Old build scripts and snippets
+tools/patches/
+tools/snippets/
+tools/save-server.ps1
