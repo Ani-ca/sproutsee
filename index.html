@@ -1653,7 +1653,7 @@ function siSubmit(){var ids=['si-email','si-pw'],first=null;for(var i=0;i<ids.le
  var em=document.getElementById('si-email').value.replace(/^\s+|\s+$/g,'').toLowerCase(),pw=document.getElementById('si-pw');
  if(ACCTS.hasOwnProperty(em)&&ACCTS[em]!==pw.value){siFail();return}
  if(rgUnconf&&em===rgMail.toLowerCase()){show('confirm');return}
- show('home');toast('Signed in (prototype)')}
+ if(!S.setup){startSetup();return}show('home');toast('Signed in (prototype)')}
 var LG={terms:['Terms of service','These terms are the agreement between you and Sproutsee.'],privacy:['Privacy policy','How Sproutsee collects, uses and protects your information.'],cookies:['Cookie policy','How Sproutsee uses cookies and similar technologies.']};
 function renderLegal(){var k=cur,s=document.getElementById('s-'+k);s.innerHTML=document.getElementById('lg-tpl').innerHTML;var q=s.querySelectorAll('[data-ic]');for(var i=0;i<q.length;i++){q[i].innerHTML=ic(q[i].getAttribute('data-ic'),+q[i].getAttribute('data-s')||20)}
  s.querySelector('.lg-h').textContent=LG[k][0];s.querySelector('.lg-sub').textContent=LG[k][1];
