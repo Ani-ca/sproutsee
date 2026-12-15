@@ -575,7 +575,7 @@ body.wide{padding-left:0;padding-right:0}
 #foot .xf-fcols{grid-column:2;grid-row:1 / span 3;margin-top:0;padding-top:0;border-top:0}
 #foot .xf-fbot{grid-column:1 / -1;margin-top:20px;padding-top:14px}
 #app.noside>#foot{display:none}
-main>section:not(#s-post):not(#s-home):not(#s-blog):not(#s-ranks):not(#s-profile):not(#s-faq):not(#s-settings):not(#s-landing):not(#s-signup):not(#s-signin):not(#s-forgot):not(#s-reset):not(#s-about):not(#s-pfaq):not(#s-contact):not(#s-terms):not(#s-privacy):not(#s-cookies):not(#s-confirm):not(#s-verified){max-width:480px;width:100%;margin:0 auto}
+main>section:not(#s-post):not(#s-quiz):not(#s-hol):not(#s-fun):not(#s-result):not(#s-home):not(#s-blog):not(#s-ranks):not(#s-profile):not(#s-faq):not(#s-settings):not(#s-landing):not(#s-signup):not(#s-signin):not(#s-forgot):not(#s-reset):not(#s-about):not(#s-pfaq):not(#s-contact):not(#s-terms):not(#s-privacy):not(#s-cookies):not(#s-confirm):not(#s-verified){max-width:480px;width:100%;margin:0 auto}
 .gfill{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
 .pplay{display:none}
 .lb .r:not(.me){padding-right:14%}
@@ -613,9 +613,9 @@ main>section:not(#s-post):not(#s-home):not(#s-blog):not(#s-ranks):not(#s-profile
 .logo{width:116px;height:36px}
 #top>.row{margin-left:auto}
 #s-ranks>h1,#s-blog>h1{line-height:1.15;margin-bottom:6px}
-#s-post{width:100%;margin:0 auto}
-@media (min-width:900px){#s-post{max-width:640px}}
-@media (max-width:899px){#s-post{max-width:480px}}
+#s-post,#s-quiz,#s-hol,#s-fun,#s-result{width:100%;margin:0 auto}
+@media (min-width:900px){#s-post,#s-quiz,#s-hol,#s-fun,#s-result{max-width:640px}}
+@media (max-width:899px){#s-post,#s-quiz,#s-hol,#s-fun,#s-result{max-width:480px}}
 @media (max-width:899px){#s-profile>.row:first-child{margin-top:4px}}
 .lp-logo{width:124px;height:38px}
 #side .sl{width:104px;height:32px;margin:4px 12px 20px}
@@ -1589,8 +1589,8 @@ setInterval(function(){document.querySelectorAll('.cd').forEach(function(e){e.te
 
 var cur='home';
 function show(n){cur=n;document.querySelectorAll('main > section').forEach(function(s){s.hidden=s.id!=='s-'+n});
- var main=['home','ranks','profile','blog','post'].indexOf(n)>-1;$('#top').hidden=!main;$('#nav').hidden=!(main||n==='result'||n==='settings'||n==='faq'||n==='blog'||n==='post');$('#side').hidden=$('#nav').hidden;$('#app').classList.toggle('noside',$('#side').hidden);document.body.classList.toggle('wide',!$('#side').hidden);
- document.querySelectorAll('#nav button,#side [data-to]').forEach(function(b){if(b.dataset.to===n||(n==='result'&&b.dataset.to==='home')||(n==='settings'&&b.dataset.to==='profile'&&b.closest('#nav'))||(n==='post'&&b.dataset.to==='blog'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ var main=['home','ranks','profile','blog','post','quiz','hol','fun','result','settings','faq'].indexOf(n)>-1;$('#top').hidden=!main;$('#nav').hidden=!main;$('#side').hidden=$('#nav').hidden;$('#app').classList.toggle('noside',$('#side').hidden);document.body.classList.toggle('wide',!$('#side').hidden);
+ document.querySelectorAll('#nav button,#side [data-to]').forEach(function(b){if(b.dataset.to===n||(['quiz','hol','fun','result'].indexOf(n)>-1&&b.dataset.to==='home')||(n==='settings'&&b.dataset.to==='profile'&&b.closest('#nav'))||(n==='post'&&b.dataset.to==='blog'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  var r={home:renderHome,ranks:function(){renderRanks('Weekly')},profile:renderProfile,faq:renderFaq,blog:renderBlog,settings:renderSettings,landing:renderLanding,signup:renderSignup,signin:renderSignin,forgot:renderForgot,reset:renderReset,about:renderAbout,pfaq:renderPfaq,contact:renderContact,terms:renderLegal,privacy:renderLegal,cookies:renderLegal,confirm:renderConfirm,verified:renderVerified}[n];if(r)r();$('#gear').hidden=false;$('#foot').hidden=['landing','signup','signin','forgot','reset','about','pfaq','contact','terms','privacy','cookies','confirm','verified'].indexOf(n)<0;document.body.classList.toggle('land',n==='landing'||n==='signup'||n==='signin'||n==='forgot'||n==='reset'||n==='about'||n==='pfaq'||n==='contact'||n==='terms'||n==='privacy'||n==='cookies'||n==='confirm'||n==='verified');document.body.classList.toggle('rg',n==='confirm'||n==='verified');updChip();window.scrollTo(0,0)}
 function buildFoot(){function k(t,a,to){return '<button class="xf-fk" data-act="'+a+'"'+(to?' data-to="'+to+'"':'')+'>'+t+'</button>'}
  $('#foot').innerHTML='<div class="xf-hd"><div class="xf-fb"><span class="xf-ft" role="img" aria-label="Sproutsee logo"></span></div></div>'
@@ -2290,7 +2290,7 @@ function finFun(){clearInterval(F.iv);var n=F.a,pts=Math.round(150*n/4);
 function act(a,d){
  switch(a){
  case 'ftsoon':toast('This page comes with the public site');break;
- case 'nav':if(Q)clearInterval(Q.iv);if(H)clearInterval(H.iv);if(F)clearInterval(F.iv);show(d.to);break;
+ case 'nav':if((Q&&cur==='quiz'&&Q.started&&!Q.over)||(H&&cur==='hol'&&!H.done)||(F&&cur==='fun'&&F.i>0)){act('quit');break}if(Q)clearInterval(Q.iv);if(H)clearInterval(H.iv);if(F)clearInterval(F.iv);show(d.to);break;
  case 'logo':S.taps++;if(S.taps>=5){unlock('curious');S.taps=0}save();break;
  case 'game':game(d.g);break;
  case 'begin':beginQuiz();break;
@@ -2325,7 +2325,7 @@ function act(a,d){
  case 'settings':closeModal();show('settings');break;
  case 'tools':openTools();break;
  case 'landing':closeModal();show('landing');break;
- case 'logout':closeModal();show('landing');break;
+ case 'logout':closeModal();if(Q)clearInterval(Q.iv);if(H)clearInterval(H.iv);if(F)clearInterval(F.iv);Q=null;H=null;F=null;show('landing');break;
 case 'lpgo':var el=document.getElementById(d.to);if(el)el.scrollIntoView({behavior:'smooth'});break;
 case 'signup':closeModal();show('signup');break;
 case 'sushow':var sui=document.getElementById('su-pw'),sub=document.querySelector('#s-signup .su-eye');if(sui){var suh=sui.type==='password';sui.type=suh?'text':'password';sub.textContent=suh?'Hide':'Show';sub.setAttribute('aria-label',suh?'Hide password':'Show password')}break;
