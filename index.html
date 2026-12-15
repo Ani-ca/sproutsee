@@ -2405,7 +2405,7 @@ function streakCheck(){if(!S.lastPlay||S.streak<1||S.touched)return;var dd=Math.
  modal('<div class="chest pop" style="width:44px;height:44px;border-radius:13px">'+ic('snow',22)+'</div><h2>Your streak ended</h2><div>'+(dd===2?'You missed yesterday and have no streak freeze left.':'You missed more than one day, so a streak freeze cannot save it.')+' Your streak is back to 0. Start a new one today.</div><button class="btn pri block" data-act="losestreak">OK</button>'+ok)}
 function copyText(txt){try{navigator.clipboard.writeText(txt).then(function(){toast('Copied. Paste it anywhere.')},function(){toast('Copy is not available here')})}catch(e){toast('Copy is not available here')}}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b||b.getAttribute('aria-disabled')==='true')return;act(b.dataset.act,b.dataset)});
-buildFoot();buildSide();show('home');setTimeout(function(){if(!S.seenGuide)showWelcome();else streakCheck()},500);
+buildFoot();buildSide();show('landing');setTimeout(function(){if(cur==='landing')return;if(!S.seenGuide)showWelcome();else streakCheck()},500);
 })();
 </script>
 
