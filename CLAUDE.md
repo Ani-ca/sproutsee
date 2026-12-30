@@ -17,6 +17,8 @@ Ocean-pop blue `#1B6EF3`, sun yellow `#FFCB2E`, Hibiscus pink `#C93C7C` for the 
 2. Show the result and say what changed.
 3. Commit and push only after a yes.
 
+Pushing to `main` updates the live site. Every file in the repo is published on it unless it is listed in `.assetsignore`, so add new internal files there.
+
 ## Game rules
 
 - Accounts are required. There is no guest play.
