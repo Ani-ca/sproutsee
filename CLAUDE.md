@@ -7,6 +7,10 @@ Sproutsee is a daily trivia and games site, paid for by ads. This repo holds a c
 - Change only what was asked for. Do not touch other copy, layout or illustrations.
 - For copy or design changes, show a few options first and wait for a choice. Put the recommended option first.
 
+## Colors
+
+Ocean-pop blue `#1B6EF3`, sun yellow `#FFCB2E`, Hibiscus pink `#C93C7C` for the daily chest and a light blue background `#ECF3FE`, with green and red used only for correct and wrong answers.
+
 ## Publishing
 
 1. Edit `index.html`.
