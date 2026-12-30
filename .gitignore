@@ -3,9 +3,8 @@ backups/
 # Working copies (index.html is the file that gets published)
 prototype.html
 proto_test.html
-# Notes and working rules: not shared for now
+# Older notes: not shared
 docs/
-CLAUDE.md
 # Design exports made for other tools
 exports/
 # Old build scripts and snippets
